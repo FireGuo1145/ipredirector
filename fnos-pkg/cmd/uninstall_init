@@ -1,0 +1,25 @@
+#!/bin/bash
+APP_DIR="${TRIM_APPDEST:-/var/apps/ipredirector/target}"
+VAR_DIR="${TRIM_PKGVAR:-/var/apps/ipredirector/var}"
+PID_FILE="${VAR_DIR}/ipr-client.pid"
+
+if [ -f "${PID_FILE}" ]; then
+  PID="$(cat "${PID_FILE}" 2>/dev/null || true)"
+  if [ -n "${PID}" ] && kill -0 "${PID}" 2>/dev/null; then
+    kill -TERM "${PID}" 2>/dev/null || true
+    sleep 1
+    kill -KILL "${PID}" 2>/dev/null || true
+  fi
+  rm -f "${PID_FILE}"
+fi
+
+if [ -x "${APP_DIR}/bin/ipr-client" ]; then
+  TUN_NAME="ipr0"
+  if [ -f "${VAR_DIR}/config.env" ]; then
+    # shellcheck disable=SC1090
+    source "${VAR_DIR}/config.env" || true
+    TUN_NAME="${IPR_TUN:-ipr0}"
+  fi
+  "${APP_DIR}/bin/ipr-client" -tun "${TUN_NAME}" -cleanup >/dev/null 2>&1 || true
+fi
+exit 0

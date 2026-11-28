@@ -1,0 +1,43 @@
+[
+  {
+    "stepTitle": "隧道连接配置",
+    "items": [
+      {
+        "type": "text",
+        "field": "wizard_server",
+        "label": "服务端地址 (IP:端口)",
+        "initValue": "203.0.113.10:38492",
+        "rules": [
+          {
+            "required": true,
+            "message": "请输入服务端地址，例如 203.0.113.10:38492"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "field": "wizard_token",
+        "label": "认证 Token",
+        "initValue": "change-me-token",
+        "rules": [
+          {
+            "required": true,
+            "message": "请输入认证 Token"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "field": "wizard_tun",
+        "label": "虚拟网卡名称",
+        "initValue": "ipr0",
+        "rules": [
+          {
+            "required": true,
+            "message": "请输入虚拟网卡名称，例如 ipr0"
+          }
+        ]
+      }
+    ]
+  }
+]

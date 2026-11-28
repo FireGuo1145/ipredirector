@@ -1,0 +1,17 @@
+#!/bin/bash
+set -e
+
+VAR_DIR="${TRIM_PKGVAR:-/var/apps/ipredirector/var}"
+mkdir -p "${VAR_DIR}"
+
+SERVER="${wizard_server:-203.0.113.10:38492}"
+TOKEN="${wizard_token:-change-me-token}"
+TUN_NAME="${wizard_tun:-ipr0}"
+
+cat > "${VAR_DIR}/config.env" <<EOF
+IPR_SERVER="${SERVER}"
+IPR_TOKEN="${TOKEN}"
+IPR_TUN="${TUN_NAME}"
+EOF
+chmod 600 "${VAR_DIR}/config.env"
+exit 0

@@ -1,0 +1,7 @@
+# Compiled binaries & build artifacts
+/ipr-server
+/ipr-client
+/fnpack
+*.fpk
+fnos-pkg/app/bin/ipr-client
+.DS_Store

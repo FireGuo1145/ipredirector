@@ -1,0 +1,8 @@
+appname      = ipredirector
+version      = 1.0.1
+display_name = IP Redirector
+desc         = 公网 IP 三层 TUN 全端口透传客户端，连接后本机直接获得公网 IP 并接收全端口流量。
+platform     = x86
+source       = thirdparty
+maintainer   = FireGuo
+distributor  = FireGuo
