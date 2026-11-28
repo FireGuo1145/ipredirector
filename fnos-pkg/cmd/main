@@ -12,12 +12,14 @@ mkdir -p "${VAR_DIR}"
 
 IPR_SERVER="203.0.113.10:38492"
 IPR_TOKEN="change-me-token"
+IPR_PROTO="udp"
 IPR_TUN="ipr0"
 
 if [ -f "${CONF}" ]; then
   # shellcheck disable=SC1090
   source "${CONF}"
 fi
+IPR_PROTO="${IPR_PROTO:-udp}"
 
 is_running() {
   if [ -f "${PID_FILE}" ]; then
@@ -38,6 +40,7 @@ start_app() {
 
   chmod +x "${BIN}" 2>/dev/null || true
   nohup "${BIN}" \
+    -proto "${IPR_PROTO}" \
     -server "${IPR_SERVER}" \
     -token "${IPR_TOKEN}" \
     -tun "${IPR_TUN}" \

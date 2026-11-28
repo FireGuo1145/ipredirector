@@ -28,6 +28,18 @@
       },
       {
         "type": "text",
+        "field": "wizard_proto",
+        "label": "传输协议 (udp 最快 / tcp 备用)",
+        "initValue": "udp",
+        "rules": [
+          {
+            "required": true,
+            "message": "请输入 udp 或 tcp"
+          }
+        ]
+      },
+      {
+        "type": "text",
         "field": "wizard_tun",
         "label": "虚拟网卡名称",
         "initValue": "ipr0",

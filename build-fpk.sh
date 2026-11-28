@@ -13,12 +13,12 @@ cp "${ROOT_DIR}/ipr-client" "${PKG_DIR}/app/bin/ipr-client"
 chmod 755 "${PKG_DIR}/app/bin/ipr-client" "${PKG_DIR}/cmd/"*
 
 echo "=== 3. Build .fpk via official fnpack 1.2.3 ==="
-rm -f "${ROOT_DIR}/ipredirector.fpk" "${ROOT_DIR}/ipredirector-1.0.0-x86.fpk" "${ROOT_DIR}/ipredirector-1.0.1-x86.fpk"
+rm -f "${ROOT_DIR}/ipredirector.fpk" "${ROOT_DIR}/ipredirector-1.0.0-x86.fpk" "${ROOT_DIR}/ipredirector-1.0.1-x86.fpk" "${ROOT_DIR}/ipredirector-1.1.0-x86.fpk"
 (cd "${ROOT_DIR}" && ./fnpack build --directory "${PKG_DIR}")
 
 if [ -f "${ROOT_DIR}/ipredirector.fpk" ]; then
-  mv "${ROOT_DIR}/ipredirector.fpk" "${ROOT_DIR}/ipredirector-1.0.1-x86.fpk"
+  mv "${ROOT_DIR}/ipredirector.fpk" "${ROOT_DIR}/ipredirector-1.1.0-x86.fpk"
 fi
 
-ls -lh "${ROOT_DIR}/ipredirector-1.0.1-x86.fpk"
-tar -tzf "${ROOT_DIR}/ipredirector-1.0.1-x86.fpk"
+ls -lh "${ROOT_DIR}/ipredirector-1.1.0-x86.fpk"
+tar -tzf "${ROOT_DIR}/ipredirector-1.1.0-x86.fpk"

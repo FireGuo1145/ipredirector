@@ -73,3 +73,38 @@ func TestHandshakeBadToken(t *testing.T) {
 		t.Fatalf("expected auth failure, got cliErr=%v srvErr=%v", cliErr, srvErr)
 	}
 }
+
+func TestUDPHandshakeAndDatagram(t *testing.T) {
+	token := "change-me-token"
+	pubIP := net.ParseIP("203.0.113.10").To4()
+
+	hello, cSalt, err := BuildUDPHello(token)
+	if err != nil {
+		t.Fatalf("build hello: %v", err)
+	}
+	reply, srvCipher, err := HandleUDPHello(hello, token, pubIP, 1420)
+	if err != nil {
+		t.Fatalf("handle hello: %v", err)
+	}
+	cliCipher, res, err := ParseUDPHelloResp(reply, token, cSalt)
+	if err != nil {
+		t.Fatalf("parse hello resp: %v", err)
+	}
+	if !res.PublicIP.Equal(pubIP) || res.MTU != 1420 || cliCipher.SessionID != srvCipher.SessionID {
+		t.Fatalf("unexpected udp handshake result: %+v sid=%d/%d", res, cliCipher.SessionID, srvCipher.SessionID)
+	}
+
+	msg := []byte("fast udp ipv4 packet")
+	sealed := cliCipher.SealDatagram(nil, UDPFrameData, msg)
+	ft, plain, err := srvCipher.OpenDatagram(nil, sealed)
+	if err != nil || ft != UDPFrameData || !bytes.Equal(plain, msg) {
+		t.Fatalf("c2s udp mismatch: ft=%d err=%v", ft, err)
+	}
+
+	resp := []byte("fast udp return packet")
+	sealed2 := srvCipher.SealDatagram(nil, UDPFrameData, resp)
+	ft, plain, err = cliCipher.OpenDatagram(nil, sealed2)
+	if err != nil || ft != UDPFrameData || !bytes.Equal(plain, resp) {
+		t.Fatalf("s2c udp mismatch: ft=%d err=%v", ft, err)
+	}
+}
